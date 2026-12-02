@@ -14,7 +14,7 @@ export const FALLBACK_PLANS = [
     billingCycle: '14-day trial',
     trialDays: 14,
     isTrial: true,
-    maxStudents: 250,
+    maxStudents: 50,
     maxCampuses: 1,
     maxUsers: 15,
     storageGB: 1,
@@ -131,6 +131,22 @@ export const BillingService = {
             if (trial) {
               parsed.unshift(trial)
               localStorage.setItem('sms_platform_plans', JSON.stringify(parsed))
+            }
+          }
+          // One-time migration: update legacy default 250-student limit on 14-Day Free Trial to 50
+          if (!localStorage.getItem('sms_trial_plan_50_migrated')) {
+            let changed = false
+            const updated = parsed.map(p => {
+              if ((p.id === 'plan-trial' || p.tier === 'Trial') && Number(p.maxStudents) === 250) {
+                changed = true
+                return { ...p, maxStudents: 50 }
+              }
+              return p
+            })
+            localStorage.setItem('sms_trial_plan_50_migrated', '1')
+            if (changed) {
+              localStorage.setItem('sms_platform_plans', JSON.stringify(updated))
+              return updated
             }
           }
           return parsed

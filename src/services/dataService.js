@@ -542,7 +542,7 @@ export const DataService = {
 
     // 2. Platform plans lookup from localStorage or fallback
     let plans = [
-      { id: 'plan-trial', name: '14-Day Free Trial', tier: 'Trial', maxStudents: 250, isTrial: true },
+      { id: 'plan-trial', name: '14-Day Free Trial', tier: 'Trial', maxStudents: 50, isTrial: true },
       { id: 'plan-primary-middle', name: 'Primary & Middle', tier: 'Primary & Middle', maxStudents: 1000 },
       { id: 'plan-matric', name: 'Up to Matric', tier: 'Matric', maxStudents: 2500 },
       { id: 'plan-school', name: 'School Plan', tier: 'School', maxStudents: 1500 },
@@ -594,7 +594,7 @@ export const DataService = {
     } else if (targetPlan?.maxStudents) {
       maxStudents = Number(targetPlan.maxStudents)
     } else if (tierKeywords.includes('trial') || targetPlan?.isTrial) {
-      maxStudents = 250
+      maxStudents = 50
     } else if (tierKeywords.includes('matric') || tierKeywords.includes('high')) {
       maxStudents = 2500
     } else if (tierKeywords.includes('enterprise') || tierKeywords.includes('network')) {

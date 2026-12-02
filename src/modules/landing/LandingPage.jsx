@@ -1408,7 +1408,7 @@ export const LandingPage = ({ onNavigateToLogin, onNavigateToDemo }) => {
                 <ul className="space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
                   <li className="flex items-center gap-2">
                     <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                    <span>Up to <strong>250 Students</strong></span>
+                    <span>Up to <strong>50 Students</strong></span>
                   </li>
                   <li className="flex items-center gap-2">
                     <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -1577,7 +1577,7 @@ export const LandingPage = ({ onNavigateToLogin, onNavigateToDemo }) => {
             {[
               {
                 q: 'How does the 14-Day Free Evaluation Tier work?',
-                a: 'The 14-day free evaluation is 100% free with no credit card required. You gain immediate access to our complete school management modules (admissions, fee challans, attendance, exams) for up to 250 students. When your trial ends, you can easily upgrade to our School Plan without losing any data.'
+                a: 'The 14-day free evaluation is 100% free with no credit card required. You gain immediate access to our complete school management modules (admissions, fee challans, attendance, exams) for up to 50 students. When your trial ends, you can easily upgrade to our School Plan without losing any data.'
               },
               {
                 q: 'Can we manage multiple school branches under one system?',

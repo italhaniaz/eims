@@ -14,7 +14,6 @@ import {
   AlertCircle,
   School,
   Radio,
-  Send,
   Eye,
   EyeOff,
   Search,
@@ -52,7 +51,6 @@ import { AnalyticsService } from '../../services/analyticsService'
 import { BillingService, FALLBACK_PLANS } from '../../services/billingService'
 import { hashPassword } from '../../context/AuthContext'
 import { API_BASE_URL } from '../../services/apiConfig'
-import AnnouncementService from '../../services/announcementService'
 
 export const SuperadminDashboard = ({ onRouteChange, onOpenSettings }) => {
   const { 
@@ -73,7 +71,6 @@ export const SuperadminDashboard = ({ onRouteChange, onOpenSettings }) => {
   // -------------------------------------------------------------
   const [isUserModalOpen, setIsUserModalOpen] = useState(false)
   const [isInstituteModalOpen, setIsInstituteModalOpen] = useState(false)
-  const [isBroadcastModalOpen, setIsBroadcastModalOpen] = useState(false)
   const [isServerConfigModalOpen, setIsServerConfigModalOpen] = useState(false)
   const [activeConfigTab, setActiveConfigTab] = useState('subdomain') // 'subdomain' | 'fcm' | 'gateway' | 'backup'
   const [feedbackToast, setFeedbackToast] = useState(null)
@@ -177,13 +174,6 @@ export const SuperadminDashboard = ({ onRouteChange, onOpenSettings }) => {
 
   const [newlyCreatedCreds, setNewlyCreatedCreds] = useState(null)
   const [copiedCreds, setCopiedCreds] = useState(false)
-
-  const [broadcastData, setBroadcastData] = useState({
-    title: '',
-    channel: 'In-App',
-    recipientGroup: 'All Active Users',
-    message: ''
-  })
 
   const triggerToast = (msg) => {
     setFeedbackToast(msg)
@@ -686,42 +676,6 @@ export const SuperadminDashboard = ({ onRouteChange, onOpenSettings }) => {
     }
   }
 
-  const handleSendBroadcast = (e) => {
-    e.preventDefault()
-    if (!broadcastData.message?.trim()) return
-
-    const title = broadcastData.title?.trim() || 'Platform announcement'
-    try {
-      AnnouncementService.addAnnouncement({
-        title,
-        message: broadcastData.message.trim(),
-        target: 'institute_admin',
-        targetCampus: broadcastData.recipientGroup || 'All Registered Campuses',
-        category: broadcastData.channel || 'General',
-        priority: 'Normal',
-        isActive: true,
-        showInLandingBanner: false
-      })
-      addItem('recentActivity', {
-        text: `Saved announcement "${title}" for ${broadcastData.recipientGroup}`,
-        time: 'Just now'
-      })
-    } catch (err) {
-      console.error(err)
-      triggerToast('Could not save the announcement on this device.')
-      return
-    }
-
-    setIsBroadcastModalOpen(false)
-    setBroadcastData({
-      title: '',
-      channel: 'In-App',
-      recipientGroup: 'All Active Users',
-      message: ''
-    })
-    triggerToast('In-portal platform announcement broadcasted successfully!')
-  }
-
   const handleGenerateReport = () => {
     AnalyticsService.exportExecutiveReportCSV()
     setReportSuccess(true)
@@ -820,15 +774,6 @@ export const SuperadminDashboard = ({ onRouteChange, onOpenSettings }) => {
           >
             <UserPlus className="w-4 h-4 stroke-[2.2]" />
             <span>Add Staff</span>
-          </button>
-
-          <button
-            onClick={() => setIsBroadcastModalOpen(true)}
-            className="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 font-semibold text-xs transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
-            title="Broadcast Notice"
-          >
-            <Send className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
-            <span className="hidden md:inline">Broadcast</span>
           </button>
         </div>
       </div>
@@ -2084,105 +2029,6 @@ export const SuperadminDashboard = ({ onRouteChange, onOpenSettings }) => {
                   className="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold shadow-xs cursor-pointer"
                 >
                   Save &amp; Activate Staff
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* =========================================================
-          MODAL 4: BROADCAST NOTICE
-          ========================================================= */}
-      {isBroadcastModalOpen && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 dark:bg-black/80 backdrop-blur-sm animate-in fade-in"
-          onClick={() => setIsBroadcastModalOpen(false)}
-        >
-          <div 
-            className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 animate-in zoom-in-95 duration-200 space-y-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-              <div className="flex items-center gap-2">
-                <Send className="w-5 h-5 text-purple-600 dark:text-purple-400" />
-                <h3 className="text-base font-extrabold text-slate-900 dark:text-white font-heading">
-                  Broadcast Platform Notification
-                </h3>
-              </div>
-              <button onClick={() => setIsBroadcastModalOpen(false)} className="p-1 rounded-lg text-slate-400">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <form onSubmit={handleSendBroadcast} className="space-y-3.5 text-xs">
-              <div>
-                <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">Announcement Title</label>
-                <input
-                  type="text"
-                  required
-                  value={broadcastData.title}
-                  onChange={(e) => setBroadcastData({ ...broadcastData, title: e.target.value })}
-                  placeholder="e.g. Scheduled System Upgrade or Session Advisory"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-purple-500"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">Channel</label>
-                  <select
-                    value={broadcastData.channel}
-                    onChange={(e) => setBroadcastData({ ...broadcastData, channel: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-bold focus:outline-none"
-                  >
-                    <option value="In-App">In-Portal Banner Alert</option>
-                    <option value="SMS" disabled className="text-slate-400 bg-slate-100 dark:bg-slate-900">Direct SMS Broadcast (Disabled)</option>
-                    <option value="WhatsApp" disabled className="text-slate-400 bg-slate-100 dark:bg-slate-900">WhatsApp Gateway (Disabled)</option>
-                  </select>
-                  <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1">Direct SMS &amp; WhatsApp gateways are currently disabled by administrator.</p>
-                </div>
-
-                <div>
-                  <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">Recipients</label>
-                  <select
-                    value={broadcastData.recipientGroup}
-                    onChange={(e) => setBroadcastData({ ...broadcastData, recipientGroup: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-bold focus:outline-none"
-                  >
-                    <option value="All Active Users">All Active Users</option>
-                    <option value="School Principals Only">School Principals Only</option>
-                    <option value="Accounts Staff">Accounts &amp; Finance</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">Message Content</label>
-                <textarea
-                  rows="3"
-                  required
-                  value={broadcastData.message}
-                  onChange={(e) => setBroadcastData({ ...broadcastData, message: e.target.value })}
-                  placeholder="Enter message text to broadcast..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-purple-500"
-                />
-              </div>
-
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-                <button
-                  type="button"
-                  onClick={() => setIsBroadcastModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 font-bold"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold shadow-xs cursor-pointer flex items-center gap-1.5"
-                >
-                  <Send className="w-3.5 h-3.5" />
-                  <span>Dispatch Broadcast</span>
                 </button>
               </div>
             </form>
