@@ -554,13 +554,13 @@ export const AdminTeamControlView = ({ onRouteChange, isEmbedded = false }) => {
                 key={st}
                 type="button"
                 onClick={() => setStatusFilter(st)}
-                className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer text-xs ${
+                className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer text-xs whitespace-nowrap shrink-0 ${
                   statusFilter === st
                     ? 'bg-white dark:bg-slate-900 text-purple-600 dark:text-purple-400 shadow-2xs font-bold'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                {st === 'ALL' ? 'All Statuses' : st}
+                {st === 'ALL' ? 'All Status' : st}
               </button>
             ))}
           </div>
@@ -585,12 +585,12 @@ export const AdminTeamControlView = ({ onRouteChange, isEmbedded = false }) => {
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="bg-slate-50/90 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[10px]">
-                <th className="py-3.5 px-5">Operator / Staff Member</th>
-                <th className="py-3.5 px-4">Operational Role</th>
-                <th className="py-3.5 px-4">Campus Governance Scope</th>
-                <th className="py-3.5 px-4">Granted Permissions</th>
-                <th className="py-3.5 px-4 text-center">Account Status</th>
-                <th className="py-3.5 px-5 text-right">Actions</th>
+                <th className="py-3.5 px-5 whitespace-nowrap">Operator / Staff Member</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Operational Role</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Campus Governance Scope</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Granted Permissions</th>
+                <th className="py-3.5 px-4 text-center whitespace-nowrap">Account Status</th>
+                <th className="py-3.5 px-5 text-right whitespace-nowrap">Actions</th>
               </tr>
             </thead>
 
@@ -644,8 +644,8 @@ export const AdminTeamControlView = ({ onRouteChange, isEmbedded = false }) => {
                       </td>
 
                       {/* Role */}
-                      <td className="py-4 px-4">
-                        <span className={`px-2.5 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1.5 ${
+                      <td className="py-4 px-4 whitespace-nowrap">
+                        <span className={`px-3 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
                           isSuper
                             ? 'bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800'
                             : member.role === 'Onboarding Manager'
@@ -654,7 +654,7 @@ export const AdminTeamControlView = ({ onRouteChange, isEmbedded = false }) => {
                                 ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800'
                                 : 'bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800'
                         }`}>
-                          <ShieldCheck className="w-3 h-3" />
+                          <ShieldCheck className="w-3 h-3 shrink-0" />
                           <span>{member.role}</span>
                         </span>
                       </td>
